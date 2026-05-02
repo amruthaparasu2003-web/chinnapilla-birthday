@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 Birthday Wishes for Chinnapilla 🎂</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#fff0f6,#ffe6ff,#e6f7ff);
+  font-family:Georgia,serif;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  text-align:center;
+}
+
+h1{
+  color:#d63384;
+  text-shadow:0 0 15px #ffb3d9,0 0 25px #ff80bf;
+  padding:0 15px;
+}
+
+button{
+  padding:15px 30px;
+  font-size:18px;
+  background:#ff66a3;
+  color:#fff;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(214,51,132,0.3);
+}
+button:hover{ background:#e60073; }
+
+#envelope{
+  display:none;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:150px;
+  height:100px;
+}
+.body{
+  width:150px;
+  height:100px;
+  background:#ff85b3;
+  border-radius:10px;
+  position:absolute;
+  box-shadow:0 0 30px rgba(255,102,163,0.5);
+}
+.flap{
+  width:150px;
+  height:80px;
+  background:#ff4d94;
+  position:absolute;
+  top:-80px;
+  transform-origin:bottom;
+  transition:transform 1.2s ease;
+  clip-path:polygon(0 100%,50% 0,100% 100%);
+}
+.open .flap{ transform:rotateX(-180deg); }
+
+#letterBox{
+  display:none;
+  position:absolute;
+  width:82%;
+  max-width:720px;
+  max-height:82vh;
+  overflow:auto;
+  padding:35px;
+  border-radius:30px;
+  box-shadow:0 0 45px rgba(214,51,132,0.35);
+  background:
+    linear-gradient(#fffafc,#ffeaf3),
+    repeating-linear-gradient(
+      #ffd6e8 0px,
+      #ffd6e8 1px,
+      transparent 1px,
+      transparent 30px
+    );
+}
+
+.handwritten{
+  font-family:"Segoe Script","Comic Sans MS",cursive;
+  color:#800040;
+  font-size:1.35em;
+  line-height:2em;
+  white-space:pre-wrap;
+  letter-spacing:1px;
+  text-align:left;
+}
+
+#signature{
+  opacity:0;
+  margin-top:25px;
+  font-family:"Segoe Script",cursive;
+  font-size:1.5em;
+  color:#b30059;
+  transition:opacity 1.5s ease;
+  text-align:right;
+}
+
+.fall{
+  position:absolute;
+  top:-50px;
+  animation:fall linear forwards;
+  pointer-events:none;
+  z-index:0;
+}
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+.sparkle{
+  position:absolute;
+  animation:sparkle 2s infinite alternate;
+  color:#ff66a3;
+  font-size:22px;
+}
+@keyframes sparkle{
+  from{opacity:0.2; transform:scale(0.8);}
+  to{opacity:1; transform:scale(1.2);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Happy Birthday, Chinnapilla 🎂</h1>
+<button id="btn" onclick="startMagic()">Open Your Birthday Letter 💌</button>
+
+<div id="envelope">
+  <div class="body"></div>
+  <div class="flap"></div>
+</div>
+
+<div id="letterBox">
+  <div class="handwritten" id="text"></div>
+  <div id="signature">— With lots of love, your sister always ❤️</div>
+</div>
+
+<script>
+const message =
+`My Dearest Chinnapilla,
+
+From childhood memories to today,
+you have always been my happiness,
+my strength, and my sweetest blessing.
+
+You are not just my sister...
+you are my best friend,
+my support system,
+and my forever partner in everything.
+
+Your smile brightens my worst days,
+your love gives me comfort,
+and your presence makes life so beautiful.
+
+On your special day,
+I wish you endless happiness,
+good health, success,
+and all the love in the world.
+
+Stay the same kind, caring,
+and amazing person you are.
+
+I am so lucky to have you in my life.
+
+Happy Birthday once again,
+my lovely Chinnapilla!`;
+
+let i = 0;
+
+function startMagic(){
+  document.getElementById("btn").style.display="none";
+  const env = document.getElementById("envelope");
+  env.style.display="block";
+
+  setTimeout(()=>{
+    env.classList.add("open");
+    startRain();
+  },600);
+
+  setTimeout(()=>{
+    env.style.display="none";
+    document.getElementById("letterBox").style.display="block";
+    typeWriter();
+  },2500);
+}
+
+function typeWriter(){
+  if(i < message.length){
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter,65);
+  } else {
+    setTimeout(()=>{
+      document.getElementById("signature").style.opacity = 1;
+    },700);
+  }
+}
+
+function startRain(){
+  setInterval(()=>drop("🌸"),300);
+  setInterval(()=>drop("💖"),450);
+  setInterval(()=>drop("🎂"),700);
+  setInterval(()=>drop("🎉"),650);
+}
+
+function drop(sym){
+  const d = document.createElement("div");
+  d.className="fall";
+  d.innerHTML=sym;
+  d.style.left=Math.random()*100+"vw";
+  d.style.fontSize=(Math.random()*24+18)+"px";
+  d.style.animationDuration=(Math.random()*4+4)+"s";
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(),9000);
+}
+</script>
+
+</body>
+</html>
